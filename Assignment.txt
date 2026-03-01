@@ -1,0 +1,305 @@
+Assignment: Array-Based Problems
+
+
+Question 1: Frequency of Each Number
+# Question 1: Frequency of each number
+N = int(input())
+arr = list(map(int, input().split()))
+
+# Create frequency array of size N+1
+freq = [0] * (N + 1)
+
+# Count frequencies
+for num in arr:
+    freq[num] += 1
+
+# Print frequencies from 1 to N
+for i in range(1, N + 1):
+    print(f"{i}: {freq[i]}")
+Example Input:
+5
+1 3 2 1 4
+Output:
+1: 2
+2: 1
+3: 1
+4: 1
+5: 0
+
+
+
+Question 2: Count Distinct Numbers
+Code:
+# Question 2: Count distinct numbers
+
+N = int(input())
+arr = list(map(int, input().split()))
+
+distinct = []
+
+for num in arr:
+    if num not in distinct:
+        distinct.append(num)
+
+print(len(distinct))
+Example Input:
+5
+1 2 1 3 1
+🔹 Output:
+3
+
+
+
+
+
+Question 3: Find Maximum Element
+Code:
+# Question 3: Find maximum element
+
+N = int(input())
+arr = list(map(int, input().split()))
+
+maximum = arr[0]
+
+for num in arr:
+    if num > maximum:
+        maximum = num
+
+print(maximum)
+Example Input:
+5
+-2 -19 8 15 4
+Output:
+15
+
+
+
+
+Question 4: Sum of Odd Elements
+Code:
+# Question 4: Sum of odd elements
+
+N = int(input())
+arr = list(map(int, input().split()))
+
+total = 0
+
+for num in arr:
+    if num % 2 != 0:
+        total += num
+
+print(total)
+Example Input:
+5
+6 9 8 4 3
+Output:
+12
+
+
+
+
+Question 5: Find Duplicate Element
+Code:
+# Question 5: Find duplicate element
+
+N = int(input())
+arr = list(map(int, input().split()))
+
+duplicate = -1
+
+for i in range(N):
+    for j in range(i + 1, N):
+        if arr[i] == arr[j]:
+            duplicate = arr[i]
+
+print(duplicate)
+Example Input:
+6
+5 4 10 9 21 10
+Output:
+10
+
+
+
+
+
+
+
+
+
+
+
+OOPs Concepts Assignment
+
+
+Problem 1: Class and Object
+Code:
+# Problem 1: Class and Object
+
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+# Taking input
+brand, model, year = input().split()
+year = int(year)
+
+# Creating object
+car1 = Car(brand, model, year)
+
+# Printing details
+print("Brand:", car1.brand)
+print("Model:", car1.model)
+print("Year:", car1.year)
+Example Input:
+Toyota Corolla 2022
+Output:
+Brand: Toyota
+Model: Corolla
+Year: 2022
+
+
+
+Problem 2: Encapsulation
+Code:
+# Problem 2: Encapsulation
+
+class BankAccount:
+    def __init__(self, account_number, balance):
+        self.__account_number = account_number   # private variable
+        self.__balance = 0
+        self.set_balance(balance)
+
+    # Setter method
+    def set_balance(self, balance):
+        if balance >= 0:
+            self.__balance = balance
+        else:
+            print("Balance cannot be negative")
+
+    # Getter method
+    def get_balance(self):
+        return self.__balance
+
+    def get_account_number(self):
+        return self.__account_number
+
+
+# Taking input
+acc_no, balance = input().split()
+balance = int(balance)
+
+account = BankAccount(acc_no, balance)
+
+print("Account Number:", account.get_account_number())
+print("Balance:", account.get_balance())
+Example Input:
+123456789 5000
+Output:
+Account Number: 123456789
+Balance: 5000
+
+
+
+
+
+Problem 3: Inheritance
+Code:
+# Problem 3: Inheritance
+
+class Animal:
+    def make_sound(self):
+        print("Animal makes sound")
+
+class Dog(Animal):
+    def make_sound(self):
+        print("Bark")
+
+# Creating object of Dog
+dog = Dog()
+dog.make_sound()
+Output:
+Bark
+
+
+
+Problem 4: Polymorphism
+Code:
+Problem 4: Polymorphism
+
+class Shape:
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+
+# Taking input
+shape1, value = input().split()
+value = int(value)
+
+shape2, length, width = input().split()
+length = int(length)
+width = int(width)
+
+if shape1 == "Circle":
+    c = Circle(value)
+    print("Area of Circle:", c.area())
+
+if shape2 == "Rectangle":
+    r = Rectangle(length, width)
+    print("Area of Rectangle:", r.area())
+Example Input:
+Circle 5
+Rectangle 4 6
+Output:
+Area of Circle: 78.5
+Area of Rectangle: 24
+
+
+
+
+Problem 5: Abstraction
+Code:
+# Problem 5: Abstraction
+
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        pass
+
+class Car(Vehicle):
+    def start(self):
+        print("Car is starting...")
+
+class Bike(Vehicle):
+    def start(self):
+        print("Bike is starting...")
+
+# Creating objects
+car = Car()
+bike = Bike()
+
+car.start()
+bike.start()
+Output:
+Car is starting...
+Bike is starting...
